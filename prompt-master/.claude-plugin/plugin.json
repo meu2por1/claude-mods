@@ -1,0 +1,1 @@
+{ "name": "prompt-master", "version": "0.1.0", "description": "Reescreve e melhora o prompt antes de enviar: botão Prompt Master acima da caixa, comando /prompt-master e modo automático", "types": "./types/index.d.ts" }

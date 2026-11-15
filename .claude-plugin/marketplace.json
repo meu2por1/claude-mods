@@ -1,0 +1,11 @@
+{
+  "name": "claude-mods",
+  "owner": { "name": "meu2por1" },
+  "plugins": [
+    {
+      "name": "prompt-master",
+      "source": "./prompt-master",
+      "description": "Reescreve e melhora o prompt antes de enviar: botão Prompt Master acima da caixa, comando /prompt-master e modo automático"
+    }
+  ]
+}
