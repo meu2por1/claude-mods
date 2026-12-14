@@ -7,6 +7,9 @@ const auto = atom({ plugin: 'prompt-master', key: 'auto' } as const, false)
 const status = atom({ plugin: 'prompt-master', key: 'status' } as const, 'idle' as Status)
 const note = atom({ plugin: 'prompt-master', key: 'note' } as const, '')
 
+// Mensagens com menos palavras que isto não são reescritas no modo Auto.
+const MIN_WORDS = 8
+
 const SYSTEM = `Você é o Prompt Master: um engenheiro de prompts sênior.
 Reescreva o prompt do usuário para que um agente de código (Claude Code) o execute melhor.
 Regras:
@@ -88,7 +91,9 @@ export const register: Register = on => {
   on('prompt.submit', async ($, e, next) => {
     const isPerson = e.origin.kind === 'composer' || e.origin.kind === 'bridge'
     const text = e.text.trim()
-    if (!isPerson || e.isMeta || e.command || !text || text.startsWith('/') || !(await read($, auto))) {
+    // Respostas curtas ("sim", "ok", "agora não") passam sem reescrita.
+    const isShort = text.split(/\s+/).filter(Boolean).length < MIN_WORDS
+    if (!isPerson || e.isMeta || e.command || !text || isShort || text.startsWith('/') || !(await read($, auto))) {
       return next(e)
     }
     await update($, status, () => 'busy' as Status)

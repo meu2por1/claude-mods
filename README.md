@@ -7,7 +7,7 @@ Mods do Claude Code.
 Reescreve e melhora o seu prompt antes de enviar ao Claude.
 
 - **Botão ✨ Prompt Master** (na faixa acima da caixa de prompt): reescreve o rascunho e devolve na caixa para você revisar e enviar.
-- **Botão Auto: ON/OFF**: com o modo ligado, todo prompt digitado é reescrito sozinho antes de ir ao modelo (comandos `/` passam intactos; se a reescrita falhar, vai o original).
+- **Botão Auto: ON/OFF**: com o modo ligado, todo prompt digitado é reescrito sozinho antes de ir ao modelo (comandos `/` e mensagens com menos de 8 palavras, como "sim" ou "ok", passam intactos; se a reescrita falhar, vai o original).
 - **Comando** `/prompt-master <texto>` reescreve e coloca na caixa; `/prompt-master auto on|off` liga/desliga o modo automático.
 
 Cada reescrita é uma chamada extra ao Sonnet e entra no custo da sessão.
